@@ -7,9 +7,11 @@ A small HTTP service that sits between callers and LLM providers. Callers get a 
 - **Usage logging:** tokens, cost, model and time for every request sent to a provider
 - **Fallback:** Gemini first, then OpenAI
 
-**Live URL:** _added after deployment_
+**Live URL:** https://llm-gateway.sumitksr.xyz ([health check](https://llm-gateway.sumitksr.xyz/api/health))
 
 Stack: Next.js route handlers (TypeScript), MongoDB, Vercel.
+
+The home page explains the gateway and has a **Try it** form: paste a gateway key, send a message, and see the answer, provider, cost and remaining budget.
 
 More reading: [DECISIONS.md](DECISIONS.md) for design and tradeoffs, [AI-LOG.md](AI-LOG.md) for how AI was used.
 
@@ -43,7 +45,7 @@ Every endpoint except the health check needs `Authorization: Bearer <token>`.
 | `POST /admin/keys` | Admin | Create a key |
 | `GET /api/health` | None | Check the database connection |
 
-The examples use `BASE_URL`, for example `http://localhost:3000`.
+The examples use `BASE_URL`: `https://llm-gateway.sumitksr.xyz`, or `http://localhost:3000` when running locally.
 
 ### Create a key
 
